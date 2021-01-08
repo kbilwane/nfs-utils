@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.2
-Release: 1.rc3%{?dist}
+Release: 1.rc4%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -16,7 +16,7 @@ Source4: nfsconvert.py
 Source5: nfsconvert.sh
 Source6: nfs-convert.service
 
-Patch001: nfs-utils-2.5.3-rc3.patch
+Patch001: nfs-utils-2.5.3-rc4.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -43,6 +43,7 @@ Provides: sm-notify   = %{epoch}:%{version}-%{release}
 Provides: start-statd = %{epoch}:%{version}-%{release}
 
 License: MIT and GPLv2 and GPLv2+ and BSD
+BuildRequires: make
 BuildRequires: libevent-devel libcap-devel libuuid-devel
 BuildRequires: libtirpc-devel libblkid-devel
 BuildRequires: krb5-libs >= 1.4 autoconf >= 2.57 openldap-devel >= 2.2
@@ -365,6 +366,9 @@ fi
 %{_pkgdir}/*/var-lib-nfs-rpc_pipefs.mount
 
 %changelog
+* Thu Jan  7 2021 Steve Dickson <steved@redhat.com> 2.5.2-1.rc4
+- Updated to the latest RC release: nfs-utils-2-5-3-rc4 (bz 1913830)
+
 * Thu Dec 17 2020 Steve Dickson <steved@redhat.com> 2.5.2-1.rc3
 - Updated to the latest RC release: nfs-utils-2-5-3-rc3 (bz 1906841)
 
