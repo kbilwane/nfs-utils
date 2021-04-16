@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.3
-Release: 2.rc1%{?dist}
+Release: 2.rc1%{?dist}.1
 Epoch: 1
 
 # group all 32bit related archs
@@ -454,6 +454,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 1:2.5.3-2.rc1.1
+- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+
 * Tue Mar 16 2021 Steve Dickson <steved@redhat.com> 2.5.3-3.rc1
 - Enable NFS server RDMA by default (bz 1931565)
 
