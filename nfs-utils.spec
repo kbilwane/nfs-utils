@@ -1,8 +1,8 @@
 Summary: NFS utilities and supporting clients and daemons for the kernel NFS server
 Name: nfs-utils
 URL: http://linux-nfs.org/
-Version: 2.5.3
-Release: 2.rc1%{?dist}.1
+Version: 2.5.4
+Release: 0%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -16,9 +16,6 @@ Source4: nfsconvert.py
 Source5: nfsconvert.sh
 Source6: nfs-convert.service
 Source7: 10-nfsv4.conf
-
-Patch001: nfs-utils-2.5.4-rc1.patch
-Patch002: nfs-utils-2.5.3-rdma-on.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -454,6 +451,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Jun 24 2021 Steve Dickson <steved@redhat.com> 2.5.4-0
+- Rebased to upstream release: nfs-utils-2-5-4 (bz 1971684)
+
 * Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 1:2.5.3-2.rc1.1
 - Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
 
