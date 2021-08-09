@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 0%{?dist}
+Release: 1%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -451,6 +451,10 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:2.5.4-1
+- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
+  Related: rhbz#1991688
+
 * Thu Jun 24 2021 Steve Dickson <steved@redhat.com> 2.5.4-0
 - Rebased to upstream release: nfs-utils-2-5-4 (bz 1971684)
 
