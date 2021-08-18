@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -13,6 +13,11 @@ Source1: id_resolver.conf
 Source2: lockd.conf
 Source3: 24-nfs-server.conf
 Source4: 10-nfsv4.conf
+
+#
+# RHEL9.0
+#
+Patch001: nfs-utils-2.5.4-mount-sloppy.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -436,6 +441,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Wed Aug 18 2021 Steve Dickson <steved@redhat.com> 2.5.4-3
+- mount.nfs: insert 'sloppy' at beginning of the options (bz 1987070)
+
 * Mon Aug 16 2021 Steve Dickson <steved@redhat.com> 2.5.4-2
 - Remove nfsconvert command (bz 1937811)
 
