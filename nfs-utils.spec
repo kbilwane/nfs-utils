@@ -18,6 +18,7 @@ Source4: 10-nfsv4.conf
 # RHEL9.0
 #
 Patch001: nfs-utils-2.5.4-mount-sloppy.patch
+Patch002: nfs-utils-2.5.4-nfsdcltrack-printf.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -441,9 +442,10 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
-* Wed Aug 18 2021 Steve Dickson <steved@redhat.com> 2.5.4-3
+* Fri Aug 20 2021 Steve Dickson <steved@redhat.com> 2.5.4-3
 - mount.nfs: insert 'sloppy' at beginning of the options (bz 1987070)
 - spec: Fix dependency problems with nfsdclnts (bz 1924708)
+- nfsdcltrack: Fix printf format (bz 1995316)
 
 * Mon Aug 16 2021 Steve Dickson <steved@redhat.com> 2.5.4-2
 - Remove nfsconvert command (bz 1937811)
