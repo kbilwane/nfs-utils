@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 4%{?dist}
+Release: 5%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -298,7 +298,7 @@ fi
 %triggerin -- nfs-utils > 1:2.1.1-3
 /bin/systemctl try-restart gssproxy || :
 
-%triggerun -- nfs-utils < 2.5.4-3
+%triggerun -- nfs-utils < 1:2.5.4-3
 /bin/systemctl disable nfs-convert >/dev/null 2>&1 || :
 
 %files
