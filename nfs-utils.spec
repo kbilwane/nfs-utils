@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 5%{?dist}
+Release: 6%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -20,6 +20,7 @@ Source4: 10-nfsv4.conf
 Patch001: nfs-utils-2.5.4-mount-sloppy.patch
 Patch002: nfs-utils-2.5.4-nfsdcltrack-printf.patch
 Patch003: nfs-utils-2.5.4-general-memory-fixes.patch
+Patch004: nfs-utils-2.5.4-mount-nov2.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -446,6 +447,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Mon Jan 10 2022 Steve Dickson <steved@redhat.com> 2.5.4-6
+- Update tools to reflect removal of NFS v2 support (bz 1966643)
+
 * Thu Aug 26 2021 Alice Mitchell <ajmitchell@redhat.com> 2.5.4-5
 - triggerun doesn't work correctly unless the epoch is given (bz 1937811)
 - Restored the nfs-utils-2.5.4-mount-sloppy.patch (bz 1987070)
