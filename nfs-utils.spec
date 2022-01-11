@@ -21,6 +21,7 @@ Patch001: nfs-utils-2.5.4-mount-sloppy.patch
 Patch002: nfs-utils-2.5.4-nfsdcltrack-printf.patch
 Patch003: nfs-utils-2.5.4-general-memory-fixes.patch
 Patch004: nfs-utils-2.5.4-mount-nov2.patch
+Patch005: nfs-utils-2.5.4-gssd-debug-msg.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -449,6 +450,7 @@ fi
 %changelog
 * Tue Jan 11 2022 Steve Dickson <steved@redhat.com> 2.5.4-7
 - Added a gating.yaml file (bz 1996211)
+- gssd: fix crash in debug message. (bz 1999476)
 
 * Mon Jan 10 2022 Steve Dickson <steved@redhat.com> 2.5.4-6
 - Update tools to reflect removal of NFS v2 support (bz 1966643)
