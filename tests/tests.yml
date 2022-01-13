@@ -1,0 +1,21 @@
+---
+# Tests that run in classic context
+- hosts: localhost
+  roles:
+  - role: standard-test-beakerlib
+    use_beakerlib_libraries: yes
+    tags:
+    - classic
+    repositories:
+    - repo: "git://pkgs.devel.redhat.com/tests/nfs-utils"
+      dest: "tests"
+      version: "6f3c1af32931edef9c0a2829a570156ec3ba94d6"
+    tests:
+     - tests/commands/utils/umount
+     - tests/commands/utils/exportfs
+     - tests/commands/utils/mount
+     - tests/services/systemd/nfs
+     - tests/function/nfs-mount-options-all
+    required_packages:
+    - nfs-utils
+    - redhat-lsb-core   # lsb_release is needed by tests

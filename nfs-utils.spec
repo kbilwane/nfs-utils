@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 7%{?dist}
+Release: 8%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -448,6 +448,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Jan 13 2022 Steve Dickson <steved@redhat.com> 2.5.4-8
+- Added the tests directory for the gatings tests (bz 1996211)
+
 * Tue Jan 11 2022 Steve Dickson <steved@redhat.com> 2.5.4-7
 - Added a gating.yaml file (bz 1996211)
 - gssd: fix crash in debug message. (bz 1999476)
