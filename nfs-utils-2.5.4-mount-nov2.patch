@@ -1,8 +1,8 @@
 diff --git a/nfs.conf b/nfs.conf
-index b4c0da02..bc1de8d1 100644
+index 8c714ff7..21d3e7b2 100644
 --- a/nfs.conf
 +++ b/nfs.conf
-@@ -68,7 +68,6 @@ use-gss-proxy=1
+@@ -68,7 +68,6 @@
  # lease-time=90
  # udp=n
  # tcp=y
@@ -10,6 +10,18 @@ index b4c0da02..bc1de8d1 100644
  # vers3=y
  # vers4=y
  # vers4.0=y
+diff --git a/systemd/nfs.conf.man b/systemd/nfs.conf.man
+index 4436a38a..be487a11 100644
+--- a/systemd/nfs.conf.man
++++ b/systemd/nfs.conf.man
+@@ -171,7 +171,6 @@ Recognized values:
+ .BR lease-time ,
+ .BR udp ,
+ .BR tcp ,
+-.BR vers2 ,
+ .BR vers3 ,
+ .BR vers4 ,
+ .BR vers4.0 ,
 diff --git a/utils/mount/configfile.c b/utils/mount/configfile.c
 index 3d3684ef..1d88cbfc 100644
 --- a/utils/mount/configfile.c
@@ -172,6 +184,22 @@ index fa67a66f..3c4e218a 100644
  	/*
  	 * Avoid retry and negotiation logic when remounting
  	 */
+diff --git a/utils/mountd/mountd.man b/utils/mountd/mountd.man
+index 77e6299a..a206a3e2 100644
+--- a/utils/mountd/mountd.man
++++ b/utils/mountd/mountd.man
+@@ -286,10 +286,9 @@ The values recognized in the
+ section include
+ .BR TCP ,
+ .BR UDP ,
+-.BR vers2 ,
+ .BR vers3 ", and"
+ .B vers4
+-which each have same same meaning as given by
++which each have the same meaning as given by
+ .BR rpc.nfsd (8).
+ 
+ .SH TCP_WRAPPERS SUPPORT
 diff --git a/utils/nfsd/nfsd.c b/utils/nfsd/nfsd.c
 index b0741718..4016a761 100644
 --- a/utils/nfsd/nfsd.c
@@ -193,7 +221,7 @@ index b0741718..4016a761 100644
  				break;
  			default:
 diff --git a/utils/nfsd/nfsd.man b/utils/nfsd/nfsd.man
-index 2701ba78..716f538b 100644
+index 2701ba78..634b8a63 100644
 --- a/utils/nfsd/nfsd.man
 +++ b/utils/nfsd/nfsd.man
 @@ -57,7 +57,7 @@ This option can be used to request that
@@ -214,3 +242,12 @@ index 2701ba78..716f538b 100644
  .TP
  .B \-L " or " \-\-lease-time seconds
  Set the lease-time used for NFSv4.  This corresponds to how often
+@@ -156,8 +156,6 @@ Enable (with "on" or "yes" etc) or disable ("off", "no") UDP support.
+ .B TCP
+ Enable or disable TCP support.
+ .TP
+-.B vers2
+-.TP
+ .B vers3
+ .TP
+ .B vers4

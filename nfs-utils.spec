@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 8%{?dist}
+Release: 9%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -448,6 +448,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Sat Jan 22 2022 Steve Dickson <steved@redhat.com> 2.5.4-9
+- manpage: remove the no longer supported value "vers2" (bz 1966643)
+
 * Thu Jan 13 2022 Steve Dickson <steved@redhat.com> 2.5.4-8
 - Added the tests directory for the gatings tests (bz 1996211)
 
