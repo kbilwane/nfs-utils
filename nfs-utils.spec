@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 9%{?dist}
+Release: 10%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -22,6 +22,7 @@ Patch002: nfs-utils-2.5.4-nfsdcltrack-printf.patch
 Patch003: nfs-utils-2.5.4-general-memory-fixes.patch
 Patch004: nfs-utils-2.5.4-mount-nov2.patch
 Patch005: nfs-utils-2.5.4-gssd-debug-msg.patch
+Patch006: nfs-utils-2.5.4-rpcctl.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -35,6 +36,7 @@ Provides: exportfs    = %{epoch}:%{version}-%{release}
 Provides: nfsstat     = %{epoch}:%{version}-%{release}
 Provides: showmount   = %{epoch}:%{version}-%{release}
 Provides: rpcdebug    = %{epoch}:%{version}-%{release}
+Provides: rpcclt      = %{epoch}:%{version}-%{release}
 Provides: rpc.idmapd  = %{epoch}:%{version}-%{release}
 Provides: rpc.mountd  = %{epoch}:%{version}-%{release}
 Provides: rpc.nfsd    = %{epoch}:%{version}-%{release}
@@ -99,6 +101,7 @@ Show NFS client Statistics
 %package -n nfsv4-client-utils
 Summary: NFSv4 utilities for supporting client
 Provides: rpc.gssd    = %{epoch}:%{version}-%{release}
+Provides: rpcclt      = %{epoch}:%{version}-%{release}
 Provides: mount.nfs   = %{epoch}:%{version}-%{release}
 Provides: mount.nfs4  = %{epoch}:%{version}-%{release}
 Provides: umount.nfs  = %{epoch}:%{version}-%{release}
@@ -328,6 +331,7 @@ fi
 %{_sbindir}/exportfs
 %{_sbindir}/nfsstat
 %{_sbindir}/rpcdebug
+%{_sbindir}/rpcctl
 %{_sbindir}/rpc.mountd
 %{_sbindir}/rpc.nfsd
 %{_sbindir}/showmount
@@ -416,6 +420,7 @@ fi
 %attr(0600,root,root) %config(noreplace) %{_sysconfdir}/gssproxy/24-nfs-server.conf
 %attr(0600,root,root) %config(noreplace) %{_sysconfdir}/nfsmount.conf.d/10-nfsv4.conf
 %{_sbindir}/rpc.gssd
+%{_sbindir}/rpcctl
 %{_sbindir}/nfsidmap
 %{_sbindir}/nfsstat
 %attr(4755,root,root) /sbin/mount.nfs
@@ -434,6 +439,7 @@ fi
 %{_mandir}/*/umount.nfs.8.gz
 %{_mandir}/*/nfsidmap.8.gz
 %{_mandir}/*/nfsstat.8.gz
+%{_mandir}/*/rpcctl.8.gz
 %{_pkgdir}/*/rpc-pipefs-generator
 %{_pkgdir}/*/auth-rpcgss-module.service
 %{_pkgdir}/*/nfs-client.target
@@ -448,6 +454,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Mon Feb 28 2022 Steve Dickson <steved@redhat.com> 2.5.4-10
+- Added the rpcctl command (bz 2059245)
+
 * Sat Jan 22 2022 Steve Dickson <steved@redhat.com> 2.5.4-9
 - manpage: remove the no longer supported value "vers2" (bz 1966643)
 
