@@ -24,6 +24,11 @@ Patch004: nfs-utils-2.5.4-mount-nov2.patch
 Patch005: nfs-utils-2.5.4-gssd-debug-msg.patch
 Patch006: nfs-utils-2.5.4-rpcctl.patch
 
+#
+# RHEL9.1
+#
+Patch007: nfs-utils-2.5.4-nfsman-maxconnect.patch
+
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
 Patch102: nfs-utils-1.2.5-idmap-errmsg.patch
@@ -454,6 +459,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Wed Jul 13 2022 Steve Dickson <steved@redhat.com> 2.5.4-11
+- nfs.man: adding new mount option max_connect (bz 2106848)
+
 * Mon Feb 28 2022 Steve Dickson <steved@redhat.com> 2.5.4-10
 - Added the rpcctl command (bz 2059245)
 
