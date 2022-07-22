@@ -30,6 +30,7 @@ Patch006: nfs-utils-2.5.4-rpcctl.patch
 Patch007: nfs-utils-2.5.4-nfsman-maxconnect.patch
 Patch008: nfs-utils-2.5.4-rpcpipefs-warn.patch
 Patch009: nfs-utils-2.5.4-rpcidmapd-return.patch
+Patch010: nfs-utils-2.5.4-mount-ebusy.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -463,6 +464,7 @@ fi
 %changelog
 * Fri Jul 22 2022 Steve Dickson <steved@redhat.com> 2.5.4-12
 - idmapd: Fix error status when nfs-idmapd exits (bz 2001764)
+- mount.nfs Fix error reporting for already mounted shares (bz 2054300)
 
 * Sat Jul 16 2022 Steve Dickson <steved@redhat.com> 2.5.4-11
 - nfs.man: adding new mount option max_connect (bz 2106848)
