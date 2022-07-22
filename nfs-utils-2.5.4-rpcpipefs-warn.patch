@@ -18,7 +18,7 @@ index c24db567..7b2bb4f7 100644
  {
  	char	*path;
  	FILE	*f;
-+	size_t size = (strlen(dirname) + 1 + strlen(pipefs_unit));
++	size_t size = (strlen(dirname) + 1 + strlen(pipefs_unit) + 1);
  
 -	path = malloc(strlen(dirname) + 1 + strlen(pipefs_unit));
 +	path = malloc(size);
