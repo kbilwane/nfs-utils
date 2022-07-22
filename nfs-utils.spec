@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 11%{?dist}
+Release: 12%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -29,6 +29,7 @@ Patch006: nfs-utils-2.5.4-rpcctl.patch
 #
 Patch007: nfs-utils-2.5.4-nfsman-maxconnect.patch
 Patch008: nfs-utils-2.5.4-rpcpipefs-warn.patch
+Patch009: nfs-utils-2.5.4-rpcidmapd-return.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -460,6 +461,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Fri Jul 22 2022 Steve Dickson <steved@redhat.com> 2.5.4-12
+- idmapd: Fix error status when nfs-idmapd exits (bz 2001764)
+
 * Sat Jul 16 2022 Steve Dickson <steved@redhat.com> 2.5.4-11
 - nfs.man: adding new mount option max_connect (bz 2106848)
 - systemd: Fix format-overflow warning (bz 2106896)
