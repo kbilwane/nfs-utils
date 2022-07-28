@@ -24,7 +24,7 @@ index 3c4e218a..573df6ee 100644
  		return result;
  
 -	errno = olderrno;
-+	if (errno != EBUSY || errno != EACCES)
++	if (errno != EBUSY && errno != EACCES)
 +		errno = olderrno;
 +
  	return result;
