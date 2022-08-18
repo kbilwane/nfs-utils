@@ -32,6 +32,7 @@ Patch008: nfs-utils-2.5.4-rpcpipefs-warn.patch
 Patch009: nfs-utils-2.5.4-rpcidmapd-return.patch
 Patch010: nfs-utils-2.5.4-mount-ebusy.patch
 Patch011: nfs-utils-2.5.4-rpcctl-xprt.patch
+Patch012: nfs-utils-2.5.4-systemd-rpcstatd.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -465,8 +466,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
-* Wed Aug 17 2022 Steve Dickson <steved@redhat.com> 2.5.4-15
+* Thu Aug 18 2022 Steve Dickson <steved@redhat.com> 2.5.4-15
 - Fix uninstall warnings (bz 2048023)
+- rpc-statd.service: Stop rpcbind and rpc.stat in an exit race (bz 2112941)
 
 * Mon Aug  1 2022 Steve Dickson <steved@redhat.com> 2.5.4-14
 - Fix the typo of dependency tag "Provides: rpcclt" (bz 2104406)
