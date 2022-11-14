@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 15%{?dist}
+Release: 16%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -33,6 +33,11 @@ Patch009: nfs-utils-2.5.4-rpcidmapd-return.patch
 Patch010: nfs-utils-2.5.4-mount-ebusy.patch
 Patch011: nfs-utils-2.5.4-rpcctl-xprt.patch
 Patch012: nfs-utils-2.5.4-systemd-rpcstatd.patch
+
+#
+# RHEL9.2
+#
+Patch013: nfs-utils-2.5.4-nfsd-man-4vers.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -466,6 +471,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Mon Nov 14 2022 Steve Dickson <steved@redhat.com> 2.5.4-16
+- nfsd.man: Explain that setting nfsv4=n turns off all v4 versions (bz 2042362)
+
 * Thu Aug 18 2022 Steve Dickson <steved@redhat.com> 2.5.4-15
 - Fix uninstall warnings (bz 2048023)
 - rpc-statd.service: Stop rpcbind and rpc.stat in an exit race (bz 2112941)
