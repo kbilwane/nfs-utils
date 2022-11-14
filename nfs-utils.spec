@@ -38,6 +38,7 @@ Patch012: nfs-utils-2.5.4-systemd-rpcstatd.patch
 # RHEL9.2
 #
 Patch013: nfs-utils-2.5.4-nfsd-man-4vers.patch
+Patch014: nfs-utils-2.5.4-mount-null-ptr.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -473,6 +474,7 @@ fi
 %changelog
 * Mon Nov 14 2022 Steve Dickson <steved@redhat.com> 2.5.4-16
 - nfsd.man: Explain that setting nfsv4=n turns off all v4 versions (bz 2042362)
+- mount.nfs: fix NULL pointer derefernce in nfs_parse_square_bracket (bz 2136807)
 
 * Thu Aug 18 2022 Steve Dickson <steved@redhat.com> 2.5.4-15
 - Fix uninstall warnings (bz 2048023)
