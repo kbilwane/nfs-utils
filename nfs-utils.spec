@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 16%{?dist}
+Release: 17%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -39,6 +39,7 @@ Patch012: nfs-utils-2.5.4-systemd-rpcstatd.patch
 #
 Patch013: nfs-utils-2.5.4-nfsd-man-4vers.patch
 Patch014: nfs-utils-2.5.4-mount-null-ptr.patch
+Patch015: nfs-utils-2.5.4-nfsrahead-cmd.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -366,6 +367,8 @@ fi
 %{_sbindir}/nfsdcld
 %{_sbindir}/nfsdclddb
 %{_sbindir}/nfsdclnts
+%{_libexecdir}/nfsrahead
+%{_udevrulesdir}/99-nfs.rules
 %{_mandir}/*/*
 %{_pkgdir}/*/*
 
@@ -402,6 +405,8 @@ fi
 %{_sbindir}/rpc.gssd
 %{_sbindir}/start-statd
 %{_sbindir}/showmount
+%{_libexecdir}/nfsrahead
+%{_udevrulesdir}/99-nfs.rules
 %attr(4755,root,root) /sbin/mount.nfs
 /sbin/mount.nfs4
 /sbin/rpc.statd
@@ -421,6 +426,7 @@ fi
 %{_mandir}/*/showmount.8.gz
 %{_mandir}/*/statd.8.gz
 %{_mandir}/*/umount.nfs.8.gz
+%{_mandir}/*/nfsrahead.5.gz
 %{_pkgdir}/*/rpc-pipefs-generator
 %{_pkgdir}/*/auth-rpcgss-module.service
 %{_pkgdir}/*/nfs-client.target
@@ -441,6 +447,8 @@ fi
 %{_sbindir}/rpcctl
 %{_sbindir}/nfsidmap
 %{_sbindir}/nfsstat
+%{_libexecdir}/nfsrahead
+%{_udevrulesdir}/99-nfs.rules
 %attr(4755,root,root) /sbin/mount.nfs
 /sbin/mount.nfs4
 /sbin/umount.nfs
@@ -448,6 +456,7 @@ fi
 %{_mandir}/*/nfs.5.gz
 %{_mandir}/*/nfs.conf.5.gz
 %{_mandir}/*/nfsmount.conf.5.gz
+%{_mandir}/*/nfsrahead.5.gz
 %{_mandir}/*/gssd.8.gz
 %{_mandir}/*/mount.nfs.8.gz
 %{_mandir}/*/nfsconf.8.gz
@@ -472,6 +481,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Dec  1 2022 Steve Dickson <steved@redhat.com> 2.5.4-17
+- Create the nfsrahead command (bz 2143747)
+
 * Mon Nov 14 2022 Steve Dickson <steved@redhat.com> 2.5.4-16
 - nfsd.man: Explain that setting nfsv4=n turns off all v4 versions (bz 2042362)
 - mount.nfs: fix NULL pointer derefernce in nfs_parse_square_bracket (bz 2136807)
