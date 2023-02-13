@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 17%{?dist}
+Release: 18%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -40,6 +40,7 @@ Patch012: nfs-utils-2.5.4-systemd-rpcstatd.patch
 Patch013: nfs-utils-2.5.4-nfsd-man-4vers.patch
 Patch014: nfs-utils-2.5.4-mount-null-ptr.patch
 Patch015: nfs-utils-2.5.4-nfsrahead-cmd.patch
+Patch016: nfs-utils-2.5.4-covscan-return-value.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -481,6 +482,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Jan 26 2023 Steve Dickson <steved@redhat.com> 2.5.4-18
+- Covscan Scan: Wrong Check of Return Value (bz 2151968)
+
 * Thu Dec  1 2022 Steve Dickson <steved@redhat.com> 2.5.4-17
 - Create the nfsrahead command (bz 2143747)
 
