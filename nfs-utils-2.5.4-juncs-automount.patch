@@ -31,15 +31,6 @@ diff --git a/support/junction/junction.c b/support/junction/junction.c
 index 41cce26..0628bb0 100644
 --- a/support/junction/junction.c
 +++ b/support/junction/junction.c
-@@ -63,7 +63,7 @@ junction_open_path(const char *pathname, int *fd)
- 	if (pathname == NULL || fd == NULL)
- 		return FEDFS_ERR_INVAL;
- 
--	tmp = open(pathname, O_DIRECTORY);
-+	tmp = open(pathname, O_PATH|O_DIRECTORY);
- 	if (tmp == -1) {
- 		switch (errno) {
- 		case EPERM:
 @@ -93,7 +93,7 @@ junction_is_directory(int fd, const char *path)
  {
  	struct stat stb;

@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 19%{?dist}
+Release: 20%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -488,6 +488,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Mon Aug 7 2023 Steve Dickson <steved@redhat.com> 2.5.4-20
+- Fixed a regression in the junction code (bz 2213669)
+
 * Tue Jun  6 2023 Steve Dickson <steved@redhat.com> 2.5.4-19
 - Don't allow junction tests to trigger automounts (bz 2148353)
 - Fix typo in man page nfs.conf.man (bz 2203092)
