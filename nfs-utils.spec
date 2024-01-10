@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 20%{?dist}
+Release: 21%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -47,6 +47,11 @@ Patch016: nfs-utils-2.5.4-covscan-return-value.patch
 #
 Patch017: nfs-utils-2.5.4-juncs-automount.patch
 Patch018: nfs-utils-2.5.4-man-nfsconf.patch
+
+#
+# RHEL9.4
+#
+Patch019: nfs-utils-2.5.4-gssd-dns-failure.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -488,6 +493,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Wed Jan 10 2024 Steve Dickson <steved@redhat.com> 2.5.4-21
+- gssd: fix handling DNS lookup failure (RHEL-15035)
+
 * Mon Aug 7 2023 Steve Dickson <steved@redhat.com> 2.5.4-20
 - Fixed a regression in the junction code (bz 2213669)
 
