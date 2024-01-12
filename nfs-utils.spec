@@ -52,6 +52,7 @@ Patch018: nfs-utils-2.5.4-man-nfsconf.patch
 # RHEL9.4
 #
 Patch019: nfs-utils-2.5.4-gssd-dns-failure.patch
+Patch020: nfs-utils-2.5.4-gssd-bad-integ-error-support.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -493,8 +494,10 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
-* Wed Jan 10 2024 Steve Dickson <steved@redhat.com> 2.5.4-21
+
+* Thur Jan 11 2024 Steve Dickson <steved@redhat.com> 2.5.4-21
 - gssd: fix handling DNS lookup failure (RHEL-15035)
+- gssd: handle KRB5_AP_ERR_BAD_INTEGRITY errors (RHEL-15034)
 
 * Mon Aug 7 2023 Steve Dickson <steved@redhat.com> 2.5.4-20
 - Fixed a regression in the junction code (bz 2213669)
