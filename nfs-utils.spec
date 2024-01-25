@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 21%{?dist}
+Release: 22%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -53,6 +53,7 @@ Patch018: nfs-utils-2.5.4-man-nfsconf.patch
 #
 Patch019: nfs-utils-2.5.4-gssd-dns-failure.patch
 Patch020: nfs-utils-2.5.4-gssd-bad-integ-error-support.patch
+Patch021: nfs-utils-2.5.4-mount-mountconf-typo.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -494,6 +495,8 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Jan 25 2024 Steve Dickson <steved@redhat.com> 2.5.4-22
+- nfsmount.conf: Fix typo of the attribute name (RHEL-7904)
 
 * Thur Jan 11 2024 Steve Dickson <steved@redhat.com> 2.5.4-21
 - gssd: fix handling DNS lookup failure (RHEL-15035)
