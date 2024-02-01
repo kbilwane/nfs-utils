@@ -54,6 +54,7 @@ Patch018: nfs-utils-2.5.4-man-nfsconf.patch
 Patch019: nfs-utils-2.5.4-gssd-dns-failure.patch
 Patch020: nfs-utils-2.5.4-gssd-bad-integ-error-support.patch
 Patch021: nfs-utils-2.5.4-mount-mountconf-typo.patch
+Patch022: nfs-utils-2.5.4-support-for-rpc-with-tls.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -495,10 +496,11 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
-* Thu Jan 25 2024 Steve Dickson <steved@redhat.com> 2.5.4-22
+* Thu Feb  1 2024 Steve Dickson <steved@redhat.com> 2.5.4-22
 - nfsmount.conf: Fix typo of the attribute name (RHEL-7904)
+- Update to support for the NFS RPC-with-TLS (RHEL-14754)
 
-* Thur Jan 11 2024 Steve Dickson <steved@redhat.com> 2.5.4-21
+* Thu Jan 11 2024 Steve Dickson <steved@redhat.com> 2.5.4-21
 - gssd: fix handling DNS lookup failure (RHEL-15035)
 - gssd: handle KRB5_AP_ERR_BAD_INTEGRITY errors (RHEL-15034)
 
