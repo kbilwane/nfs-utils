@@ -7,15 +7,14 @@
     tags:
     - classic
     repositories:
-    - repo: "git://pkgs.devel.redhat.com/tests/nfs-utils"
+    - repo: "https://pkgs.devel.redhat.com/git/tests/nfs-utils"
       dest: "tests"
-      version: "6f3c1af32931edef9c0a2829a570156ec3ba94d6"
     tests:
-     - tests/commands/utils/umount
-     - tests/commands/utils/exportfs
-     - tests/commands/utils/mount
-     - tests/services/systemd/nfs
-     - tests/function/nfs-mount-options-all
+     - tests/commands/utils/umount/main.sh
+     - tests/commands/utils/exportfs/main.sh
+     - tests/commands/utils/mount/main.sh
+     - tests/services/systemd/nfs/main.sh
+     - tests/function/nfs-mount-options-all/main.sh
     required_packages:
     - nfs-utils
     - redhat-lsb-core   # lsb_release is needed by tests
