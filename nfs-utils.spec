@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 24%{?dist}
+Release: 25%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -499,6 +499,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Sun Feb 18 2024 Steve Dickson <steved@redhat.com> 2.5.4-25
+- Update: Typos and documentation fixes (RHEL-22654)
+
 * Fri Feb 16 2024 Pavel Reichl <preichl@redhat.com> - 2.5.4-24
 - Fix gating (RHEL-25837)
 
