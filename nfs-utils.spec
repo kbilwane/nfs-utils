@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 28%{?dist}
+Release: 29%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -69,6 +69,7 @@ Patch027: nfs-utils-2.5.4-gssd-segfault.patch
 # RHEL9.6
 #
 Patch028: nfs-utils-2.5.4-rpcidmapd-nfsopen-failure.patch
+Patch029: nfs-utils-2.5.4-mount-writable.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -510,6 +511,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Sun Nov 24 2024 Steve Dickson <steved@redhat.com> 2.5.4-28
+-  Makefile.am: allow mount.nfs to be writeable by owner (RHEL-68701)
+
 * Thu Nov 14 2024 Steve Dickson <steved@redhat.com> 2.5.4-28
 - rpc.idmapd: nfsopen() failures should not be fatal (RHEL-65727)
 
