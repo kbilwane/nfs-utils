@@ -71,6 +71,7 @@ Patch027: nfs-utils-2.5.4-gssd-segfault.patch
 Patch028: nfs-utils-2.5.4-rpcidmapd-nfsopen-failure.patch
 Patch029: nfs-utils-2.5.4-mount-writable.patch
 Patch030: nfs-utils-2.5.4-mount-v3-retry.patch
+Patch031: nfs-utils-2.5.4-conffile-argument.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -512,6 +513,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Wed Jan  8 2025 Steve Dickson <steved@redhat.com> 2.5.4-29
+- conffile: add 'arg' argument to conf_remove_now() (RHEL-70923)
+
 * Sun Nov 24 2024 Steve Dickson <steved@redhat.com> 2.5.4-28
 -  Makefile.am: allow mount.nfs to be writeable by owner (RHEL-68701)
 -  mount.nfs: retry NFSv3 mount after NFSv4 failure in auto negotiation (RHEL-68574)
