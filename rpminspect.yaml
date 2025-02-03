@@ -1,0 +1,4 @@
+---
+inspections:
+  # https://issues.redhat.com/browse/RHEL-69768
+  badfuncs: off
