@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 30%{?dist}
+Release: 31%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -72,6 +72,8 @@ Patch028: nfs-utils-2.5.4-rpcidmapd-nfsopen-failure.patch
 Patch029: nfs-utils-2.5.4-mount-writable.patch
 Patch030: nfs-utils-2.5.4-mount-v3-retry.patch
 Patch031: nfs-utils-2.5.4-conffile-argument.patch
+Patch032: nfs-utils-2.5.4-add-disable-sbin-override.patch
+Patch033: nfs-utils-2.5.4-fix-nfsdcld-starting-too-early.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -113,7 +115,7 @@ Requires(pre): shadow-utils >= 4.0.3-25
 Requires(pre): util-linux
 Requires(pre): coreutils
 Requires(preun): coreutils
-Requires: libnfsidmap libevent
+Requires: libnfsidmap%{?_isa} = %{epoch}:%{version}-%{release} libevent
 Requires: libtirpc >= 0.2.3-1 libblkid libcap libmount
 Requires: gssproxy => 0.7.0-3
 Requires: rpcbind, sed, gawk, grep
@@ -132,6 +134,7 @@ Provides: umount.nfs4 = %{epoch}:%{version}-%{release}
 Provides: start-statd = %{epoch}:%{version}-%{release}
 Provides: nfsidmap    = %{epoch}:%{version}-%{release}
 Provides: showmount   = %{epoch}:%{version}-%{release}
+Requires: libnfsidmap%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: rpcbind
 %{?systemd_requires}
 
@@ -156,6 +159,7 @@ Provides: mount.nfs4  = %{epoch}:%{version}-%{release}
 Provides: umount.nfs  = %{epoch}:%{version}-%{release}
 Provides: umount.nfs4 = %{epoch}:%{version}-%{release}
 Provides: nfsidmap    = %{epoch}:%{version}-%{release}
+Requires: libnfsidmap%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: gssproxy => 0.7.0-3
 
 %description -n nfsv4-client-utils
@@ -216,7 +220,8 @@ sh -x autogen.sh
 	--with-systemd \
 	--without-tcp-wrappers \
 	--with-pluginpath=%{_libdir}/libnfsidmap \
-	--enable-junction
+	--enable-junction \
+	--disable-sbin-override
 
 %make_build all
 
@@ -225,7 +230,6 @@ sh -x autogen.sh
 
 rm -rf $RPM_BUILD_ROOT/*
 
-mkdir -p $RPM_BUILD_ROOT/sbin
 mkdir -p $RPM_BUILD_ROOT%{_sbindir}
 mkdir -p $RPM_BUILD_ROOT%{_libexecdir}/nfs-utils/
 mkdir -p $RPM_BUILD_ROOT%{_pkgdir}/system
@@ -253,7 +257,6 @@ rm -rf $RPM_BUILD_ROOT%{_libdir}/libnfsidmap/*.{a,la}
 mkdir -p $RPM_BUILD_ROOT%{_sharedstatedir}/nfs/rpc_pipefs
 
 touch $RPM_BUILD_ROOT%{_sharedstatedir}/nfs/rmtab
-mv $RPM_BUILD_ROOT%{_sbindir}/rpc.statd $RPM_BUILD_ROOT/sbin
 
 mkdir -p $RPM_BUILD_ROOT%{_sharedstatedir}/nfs/statd/sm
 mkdir -p $RPM_BUILD_ROOT%{_sharedstatedir}/nfs/statd/sm.bak
@@ -377,8 +380,8 @@ fi
 %attr(0600,root,root) %config(noreplace) %{_sysconfdir}/gssproxy/24-nfs-server.conf
 %doc linux-nfs/ChangeLog linux-nfs/KNOWNBUGS linux-nfs/NEW linux-nfs/README
 %doc linux-nfs/THANKS linux-nfs/TODO
-/sbin/rpc.statd
-/sbin/nfsdcltrack
+%{_sbindir}/rpc.statd
+%{_sbindir}/nfsdcltrack
 %{_sbindir}/exportfs
 %{_sbindir}/nfsstat
 %{_sbindir}/rpcdebug
@@ -404,11 +407,11 @@ fi
 %{_mandir}/*/*
 %{_pkgdir}/*/*
 
-%attr(4755,root,root)	/sbin/mount.nfs
+%attr(4755,root,root)	%{_sbindir}/mount.nfs
 
-/sbin/mount.nfs4
-/sbin/umount.nfs
-/sbin/umount.nfs4
+%{_sbindir}/mount.nfs4
+%{_sbindir}/umount.nfs
+%{_sbindir}/umount.nfs4
 
 %files -n libnfsidmap
 %doc support/nfsidmap/AUTHORS support/nfsidmap/README support/nfsidmap/COPYING
@@ -439,11 +442,11 @@ fi
 %{_sbindir}/showmount
 %{_libexecdir}/nfsrahead
 %{_udevrulesdir}/99-nfs.rules
-%attr(4755,root,root) /sbin/mount.nfs
-/sbin/mount.nfs4
-/sbin/rpc.statd
-/sbin/umount.nfs
-/sbin/umount.nfs4
+%attr(4755,root,root) %{_sbindir}/mount.nfs
+%{_sbindir}/mount.nfs4
+%{_sbindir}/rpc.statd
+%{_sbindir}/umount.nfs
+%{_sbindir}/umount.nfs4
 %{_mandir}/*/nfs.5.gz
 %{_mandir}/*/nfs.conf.5.gz
 %{_mandir}/*/nfsmount.conf.5.gz
@@ -481,10 +484,10 @@ fi
 %{_sbindir}/nfsstat
 %{_libexecdir}/nfsrahead
 %{_udevrulesdir}/99-nfs.rules
-%attr(4755,root,root) /sbin/mount.nfs
-/sbin/mount.nfs4
-/sbin/umount.nfs
-/sbin/umount.nfs4
+%attr(4755,root,root) %{_sbindir}/mount.nfs
+%{_sbindir}/mount.nfs4
+%{_sbindir}/umount.nfs
+%{_sbindir}/umount.nfs4
 %{_mandir}/*/nfs.5.gz
 %{_mandir}/*/nfs.conf.5.gz
 %{_mandir}/*/nfsmount.conf.5.gz
@@ -513,6 +516,13 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Feb  6 2025 Scott Mayhew <smayhew@redhat.com> 2.5.4-31
+- nfsdcld: prevent from accessing /var/lib/nfs/nfsdcld in read-only file system during boot (RHEL-78177)
+- Replace functional gating tests with the ones from RHEL10 (RHEL-78110)
+- Add explicit version requirement for libnfsidmap (RHEL-78107)
+- Add --disable-sbin-override for when /sbin is a symlink (RHEL-69771)
+- Move remaining binaries from /sbin to /usr/sbin (RHEL-69771)
+
 * Mon Feb  3 2025 Scott Mayhew <smayhew@redhat.com> 2.5.4-30
 - fix ownership of /var/lib/nfs/statd/state (RHEL-72823)
 - /var/lib/nfs/{etab,rmtab} should not be marked as config files (RHEL-64340)
