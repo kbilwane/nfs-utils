@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 32%{?dist}
+Release: 33%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -336,7 +336,6 @@ if [ $1 -eq 0 ]; then
 	%systemd_preun nfs-client.target
 
 	rm -rf /etc/nfsmount.conf.d
-    rm -rf /var/lib/nfs/v4recovery
 fi
 
 %postun
@@ -470,6 +469,7 @@ fi
 
 %files -n nfsv4-client-utils
 %config(noreplace) /etc/nfsmount.conf
+%config(noreplace) %{_sysconfdir}/nfs.conf
 %dir %{_sharedstatedir}/nfs/v4recovery
 %dir %attr(555, root, root) %{_sharedstatedir}/nfs/rpc_pipefs
 %dir %{_libexecdir}/nfs-utils
