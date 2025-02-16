@@ -73,6 +73,7 @@ Patch029: nfs-utils-2.5.4-mount-writable.patch
 Patch030: nfs-utils-2.5.4-mount-v3-retry.patch
 Patch031: nfs-utils-2.5.4-conffile-argument.patch
 Patch032: nfs-utils-2.5.4-fix-nfsdcld-starting-too-early.patch
+Patch033: nfs-utils-2.5.4-nfsiostat-fixes.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -514,6 +515,12 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Sun Feb 16 2025 Steve Dickson <steved@redhat.com> 2.5.4-34
+- mountstats/nfsiostat: bugfixes for iostat (RHEL-72243)
+
+* Sat Feb 15 2025 Steve Dickson <steved@redhat.com> 2.5.4-33
+- Add nfs.conf to nfsv4-client-utils package (RHEL-72013)
+
 * Fri Feb  7 2025 Scott Mayhew <smayhew@redhat.com> 2.5.4-32
 - Undo 'Add explicit version requirement for libnfsidmap' from previous build (RHEL-78107)
 - Undo 'Add --disable-sbin-override for when /sbin is a symlink' from previous build (RHEL-69771)
