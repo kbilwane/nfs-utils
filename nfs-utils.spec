@@ -73,7 +73,12 @@ Patch029: nfs-utils-2.5.4-mount-writable.patch
 Patch030: nfs-utils-2.5.4-mount-v3-retry.patch
 Patch031: nfs-utils-2.5.4-conffile-argument.patch
 Patch032: nfs-utils-2.5.4-fix-nfsdcld-starting-too-early.patch
+
+#
+# RHEL9.7
+#
 Patch033: nfs-utils-2.5.4-rdirplus-man.patch
+Patch034: nfs-utils-2.5.4-nfsd-64conns.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -515,8 +520,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
-* Mon Apr 14 2025 Steve Dickson <steved@redhat.com> 2.5.4-35
+* Tue Apr 22 2025 Steve Dickson <steved@redhat.com> 2.5.4-35
 - nfs(5): Add new rdirplus functionality, clarify (RHEL-87143)
+- nfsd: allow more than 64 backlogged connections (RHEL-87752)
 
 * Sun Feb 16 2025 Steve Dickson <steved@redhat.com> 2.5.4-34
 - mountstats/nfsiostat: bugfixes for iostat (RHEL-72243)
