@@ -81,6 +81,7 @@ Patch033: nfs-utils-2.5.4-rdirplus-man.patch
 Patch034: nfs-utils-2.5.4-nfsd-64conns.patch
 Patch035: nfs-utils-2.5.4-nfsiostat-fixes.patch
 Patch036: nfs-utils-2.5.4-gssd-man-gssproxy.patch
+Patch037: nfs-utils-2.5.4-gssd-dup-cachecreds.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -524,6 +525,7 @@ fi
 %changelog
 * Sat Apr 26 2025 Steve Dickson <steved@redhat.com> 2.5.4-37
 - gssd.man: add documentation for use-gss-proxy nfs.conf option (RHEL-85408)
+- gssd: do not use krb5_cc_initialize (RHEL-85412)
 
 * Fri Apr 25 2025 Steve Dickson <steved@redhat.com> 2.5.4-36
 - mountstats: verify that old and new types are the same (RHEL-88553)
