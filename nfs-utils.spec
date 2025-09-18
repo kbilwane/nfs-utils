@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 38%{?dist}
+Release: 39%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -82,6 +82,11 @@ Patch034: nfs-utils-2.5.4-nfsd-64conns.patch
 Patch035: nfs-utils-2.5.4-nfsiostat-fixes.patch
 Patch036: nfs-utils-2.5.4-gssd-man-gssproxy.patch
 Patch037: nfs-utils-2.5.4-gssd-dup-cachecreds.patch
+
+#
+# RHEL9.8
+#
+Patch038: nfs-utils-2.5.4-rpc-statd-service-dependency.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -528,6 +533,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Sep 18 2025 Scott Mayhew <smayhew@redhat.com> 2.5.4-39
+- Fix dependency definition in rpc-statd.service (RHEL-116079)
+
 * Thu Jun 12 2025 Scott Mayhew <smayhew@redhat.com> 2.5.4-38
 - ensure services are stopped when nfs-utils is uninstalled (RHEL-88422)
 
