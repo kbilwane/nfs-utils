@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 40%{?dist}
+Release: 41%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -88,6 +88,7 @@ Patch037: nfs-utils-2.5.4-gssd-dup-cachecreds.patch
 #
 Patch038: nfs-utils-2.5.4-rpc-statd-service-dependency.patch
 Patch039: nfs-utils-2.5.4-nfsrahead-Modify-get_device_info-logic.patch
+Patch040: nfs-utils-2.5.4-gssd-protect-kerberos-ticket-cache-access.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -534,6 +535,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Fri Jan  9 2026 Scott Mayhew <smayhew@redhat.com> 2.5.4-41
+- gssd: protect kerberos ticket cache access (RHEL-138462)
+
 * Mon Dec  8 2025 Steve Dickson <steved@redhat.com> 2.5.4-40
 - nfsrahead: modify get_device_info logic (RHEL-134397)
 
