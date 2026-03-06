@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 41%{?dist}
+Release: 42%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -89,6 +89,12 @@ Patch037: nfs-utils-2.5.4-gssd-dup-cachecreds.patch
 Patch038: nfs-utils-2.5.4-rpc-statd-service-dependency.patch
 Patch039: nfs-utils-2.5.4-nfsrahead-Modify-get_device_info-logic.patch
 Patch040: nfs-utils-2.5.4-gssd-protect-kerberos-ticket-cache-access.patch
+Patch041: nfs-utils-2.5.4-Replace-statfs64-with-statfs.patch
+Patch042: nfs-utils-2.5.4-NFS-export-symlink-vulnerability-fix.patch
+Patch043: nfs-utils-2.5.4-mountd-Minor-refactor-of-get_rootfh.patch
+Patch044: nfs-utils-2.5.4-mountd-Separate-lookup-of-the-exported-directory-and.patch
+Patch045: nfs-utils-2.5.4-support-Add-a-mini-library-to-extract-and-apply-RPC-.patch
+Patch046: nfs-utils-2.5.4-Fix-access-checks-when-mounting-subdirectories-in-NF.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -136,6 +142,7 @@ Requires: gssproxy => 0.7.0-3
 Requires: rpcbind, sed, gawk, grep
 Requires: kmod, keyutils, quota, python3-pyyaml
 %{?systemd_requires}
+Requires: (selinux-policy >= 38.1.75-1.el9 if selinux-policy)
 
 %package -n nfs-utils-coreos
 Summary: Minimal NFS utilities for supporting clients
@@ -535,6 +542,16 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Fri Mar  6 2026 Scott Mayhew <smayhew@redhat.com> 2.5.4-42
+- Replace statfs64 with statfs (RHEL-127105)
+- NFS export symlink vulnerability fix (RHEL-127105)
+- mountd: Minor refactor of get_rootfh() (RHEL-127105)
+- mountd: Separate lookup of the exported directory and the mount path (RHEL-127105)
+- support: Add a mini-library to extract and apply RPC credentials (RHEL-127105)
+- Fix access checks when mounting subdirectories in NFSv3 (RHEL-127105)
+- Add requires for selinux-policy (RHEL-127105)
+  Resolves: CVE-2025-12801
+
 * Fri Jan  9 2026 Scott Mayhew <smayhew@redhat.com> 2.5.4-41
 - gssd: protect kerberos ticket cache access (RHEL-138462)
 
