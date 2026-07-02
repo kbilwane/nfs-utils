@@ -2,7 +2,7 @@ Summary: NFS utilities and supporting clients and daemons for the kernel NFS ser
 Name: nfs-utils
 URL: http://linux-nfs.org/
 Version: 2.5.4
-Release: 43%{?dist}
+Release: 44%{?dist}
 Epoch: 1
 
 # group all 32bit related archs
@@ -102,6 +102,7 @@ Patch046: nfs-utils-2.5.4-Fix-access-checks-when-mounting-subdirectories-in-NF.p
 Patch047: nfs-utils-2.5.4-nfsrahead-enable-event-driven-mountinfo-monitoring-a.patch
 Patch048: nfs-utils-2.5.4-nfsrahead-zero-initialise-device_info-struct.patch
 Patch049: nfs-utils-2.5.4-nfsrahead-quieten-misleading-error-for-non-NFS-block.patch
+Patch050: nfs-utils-2.5.4-export-Fix-rootdir-corner-case-in-next_mnt.patch
 
 Patch100: nfs-utils-1.2.1-statdpath-man.patch
 Patch101: nfs-utils-1.2.1-exp-subtree-warn-off.patch
@@ -549,6 +550,9 @@ fi
 %{_mandir}/*/nfsiostat.8.gz
 
 %changelog
+* Thu Jul  2 2026 Scott Mayhew <smayhew@redhat.com> 2.5.4-44
+- export: Fix rootdir corner case in next_mnt() (RHEL-182520)
+
 * Mon Apr  6 2026 Scott Mayhew <smayhew@redhat.com> 2.5.4-43
 - nfsrahead: enable event-driven mountinfo monitoring and skip non-NFS devices (RHEL-158527)
 - nfsrahead: zero-initialise device_info struct (RHEL-158527)
