@@ -1,0 +1,95 @@
+--- a/utils/gssd/context.h
++++ b/utils/gssd/context.h
+@@ -42,8 +42,8 @@
+ #define KRB5_CTX_FLAG_ACCEPTOR_SUBKEY   0x00000004
+ 
+ int serialize_context_for_kernel(gss_ctx_id_t *ctx, gss_buffer_desc *buf,
+-				 gss_OID mech, int32_t *endtime);
++				 gss_OID mech, uint32_t *endtime);
+ int serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf,
+-		       int32_t *endtime);
++		       uint32_t *endtime);
+ 
+ #endif /* _CONTEXT_H_ */
+--- a/utils/gssd/context.c
++++ b/utils/gssd/context.c
+@@ -47,7 +47,7 @@
+ serialize_context_for_kernel(gss_ctx_id_t *ctx,
+ 			     gss_buffer_desc *buf,
+ 			     gss_OID mech,
+-			     int32_t *endtime)
++			     uint32_t *endtime)
+ {
+ 	if (g_OID_equal(&krb5oid, mech))
+ 		return serialize_krb5_ctx(ctx, buf, endtime);
+--- a/utils/gssd/context_mit.c
++++ b/utils/gssd/context_mit.c
+@@ -152,7 +152,7 @@
+ } gss_union_ctx_id_desc, *gss_union_ctx_id_t;
+ 
+ int
+-serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf, int32_t *endtime)
++serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf, uint32_t *endtime)
+ {
+ 	krb5_gss_ctx_id_t kctx = ((gss_union_ctx_id_t)(*ctx))->internal_ctx_id;
+ 	char *p, *end;
+--- a/utils/gssd/context_heimdal.c
++++ b/utils/gssd/context_heimdal.c
+@@ -203,7 +203,7 @@
+  */
+ 
+ int
+-serialize_krb5_ctx(gss_ctx_id_t *_ctx, gss_buffer_desc *buf, int32_t *endtime)
++serialize_krb5_ctx(gss_ctx_id_t *_ctx, gss_buffer_desc *buf, uint32_t *endtime)
+ {
+ 	gss_ctx_id_t ctx = *_ctx;
+ 	char *p, *end;
+--- a/utils/gssd/context_lucid.c
++++ b/utils/gssd/context_lucid.c
+@@ -69,7 +69,7 @@
+ 
+ static int
+ prepare_krb5_rfc1964_buffer(gss_krb5_lucid_context_v1_t *lctx,
+-	gss_buffer_desc *buf, int32_t *endtime)
++	gss_buffer_desc *buf, uint32_t *endtime)
+ {
+ #define FAKESEED_SIZE 16
+ 	char *p, *end;
+@@ -179,7 +179,7 @@
+  */
+ static int
+ prepare_krb5_rfc4121_buffer(gss_krb5_lucid_context_v1_t *lctx,
+-	gss_buffer_desc *buf, int32_t *endtime)
++	gss_buffer_desc *buf, uint32_t *endtime)
+ {
+ 	char *p, *end;
+ 	uint32_t v2_flags = 0;
+@@ -257,7 +257,7 @@
+ 
+ 
+ int
+-serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf, int32_t *endtime)
++serialize_krb5_ctx(gss_ctx_id_t *ctx, gss_buffer_desc *buf, uint32_t *endtime)
+ {
+ 	OM_uint32 maj_stat, min_stat;
+ 	void *return_ctx = 0;
+--- a/utils/gssd/svcgssd_proc.c
++++ b/utils/gssd/svcgssd_proc.c
+@@ -77,7 +77,7 @@
+ static int
+ do_svc_downcall(gss_buffer_desc *out_handle, struct svc_cred *cred,
+ 		gss_OID mech, gss_buffer_desc *context_token,
+-		int32_t endtime, char *client_name)
++		uint32_t endtime, char *client_name)
+ {
+ 	char buf[RPC_CHAN_BUF_SIZE], *bp;
+ 	int i, f, err, blen;
+@@ -340,7 +340,7 @@
+ 	u_int32_t		maj_stat = GSS_S_FAILURE, min_stat = 0;
+ 	u_int32_t		ignore_min_stat;
+ 	struct svc_cred		cred;
+-	int32_t			ctx_endtime;
++	uint32_t		ctx_endtime;
+ 	char			*hostbased_name = NULL;
+ 
+ 	printerr(1, "handling null request\n");
